@@ -1,0 +1,11 @@
+# Model checkpoints (terlalu besar untuk Git biasa, ~90 MB/file)
+*.pth
+
+# Python & Jupyter cache
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Build C++ (CameraCalibration)
+build/
+build-opencv5/

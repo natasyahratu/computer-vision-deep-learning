@@ -1,0 +1,5 @@
+metode,acc_train,acc_val,acc_test,waktu_detik,epoch_val_90
+feature_extraction,0.9696,1.0000,0.9917,473.0,1
+partial_finetuning,0.9982,1.0000,0.9917,776.7,1
+full_finetuning,0.9982,0.9833,1.0000,1441.4,1
+from_scratch,0.8179,0.8417,0.7917,1408.5,-
