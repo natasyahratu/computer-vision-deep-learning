@@ -14,6 +14,7 @@
 | **Tahap 1–2** | Data projek mahasiswa (format YOLO, cek anotasi, konversi YOLO↔COCO, split train/val/test & `data.yaml`) | **P3 (CLO-3)** | [`P3_P4_coco/dataset_v1/`](P3_P4_coco/dataset_v1) & [`Pj1_projek/dataset_pj1/`](Pj1_projek/dataset_pj1) |
 | **Tahap 3** | Hasil eksperimen `E1_pretrained` dan `E3_tuning`, serta grafik `results.png` kedua eksperimen | **P4 (CLO-4)** | [`P3_P4_coco/README.md`](P3_P4_coco/README.md) & [`P3_P4_coco/hasil_praktik/`](P3_P4_coco/hasil_praktik) |
 | **Tahap 4–6** | `hasil_praktik_4222401005.txt`, `hasil_praktik_4222401005.csv`, analisis, dan hasil evaluasi data test (`README.md`) | **Pj1 (CLO-4)** | [`Pj1_projek/hasil_praktik_4222401005.txt`](Pj1_projek/hasil_praktik_4222401005.txt), [`.csv`](Pj1_projek/hasil_praktik_4222401005.csv), & [`README.md`](README.md) |
+| **Pertemuan 9** | Experiment tracking MLflow (`mlflow.db`, `mlruns/`), benchmark FPS, penentuan champion (`stage=champion`), screenshot Compare & Overview, refleksi | **P5 (CLO-6)** | [`MLOps/README.md`](MLOps/README.md) & [`MLOps/`](MLOps) |
 
 ---
 
