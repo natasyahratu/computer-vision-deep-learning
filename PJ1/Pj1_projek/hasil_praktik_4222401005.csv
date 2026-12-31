@@ -1,0 +1,4 @@
+eksperimen,perubahan,pretrained,mAP50,mAP50-95,precision,recall,inferensi_ms,waktu_latih_menit,imgsz,bobot
+E1_pretrained,-,True,0.9429,0.8462,0.9316,0.898,4.06,2.84,416,/content/computer-vision-deep-learning/PJ1/Pj1_projek/hasil_praktik/E1_pretrained/weights/best.pt
+E2_scratch,-,False,0.7176,0.4182,0.8696,0.6808,2.53,2.63,416,/content/computer-vision-deep-learning/PJ1/Pj1_projek/hasil_praktik/E2_scratch/weights/best.pt
+E3_tuning,imgsz=640,True,0.9382,0.829,0.9745,0.8329,4.36,3.5,640,/content/computer-vision-deep-learning/PJ1/Pj1_projek/hasil_praktik/E3_tuning/weights/best.pt

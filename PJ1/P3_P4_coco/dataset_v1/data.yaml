@@ -1,0 +1,8 @@
+path: /content/computer-vision-deep-learning/PJ1/P3_P4_coco/dataset_v1
+train: images/train
+val: images/val
+test: images/test
+names:
+  0: car
+  1: motorcycle
+  2: stop sign

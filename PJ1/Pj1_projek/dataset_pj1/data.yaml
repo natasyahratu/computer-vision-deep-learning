@@ -1,0 +1,7 @@
+path: /content/computer-vision-deep-learning/PJ1/Pj1_projek/dataset_pj1
+train: images/train
+val: images/val
+test: images/test
+names:
+  0: car
+  1: motorcycle

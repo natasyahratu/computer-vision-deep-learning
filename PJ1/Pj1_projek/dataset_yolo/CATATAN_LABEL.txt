@@ -1,0 +1,6 @@
+Sumber gambar             : ../TransferLearning/dataset (800 gambar unik)
+Gambar berlabel otomatis  : 568 (model yolo26n.pt/COCO, conf 0.25)
+Gambar tanpa kotak        : 232 (dilewati)
+Jumlah kotak              : car=299, motorcycle=407
+Mode pelabelan            : multi-kelas (semua car & motorcycle dalam 1 gambar diberi label).
+Periksa kualitas anotasi dengan: python scripts/01_cek_anotasi.py Pj1_projek/dataset_yolo
