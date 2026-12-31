@@ -1,0 +1,4 @@
+E4_epochs50 (epochs=50) | waktu_latih=4.92 menit
+VAL  : mAP50=0.9537 | mAP50-95=0.8529 | P=0.9677 | R=0.9011 | inferensi_ms=2.83
+  car         : P=0.963 R=0.885 mAP50=0.967 mAP50-95=0.874
+  motorcycle  : P=0.973 R=0.917 mAP50=0.940 mAP50-95=0.831

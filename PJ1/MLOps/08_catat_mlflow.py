@@ -85,7 +85,13 @@ print(f"Ditemukan {len(eksperimen)} eksperimen: {', '.join(d.name for d in ekspe
 
 # --- 2. Ringkasan dan sidik jari (opsional) ---
 ringkas, sidik, terpilih = {}, None, ""
-f_csv, f_txt = Path(f"hasil_praktik_{args.nim}.csv"), Path(f"hasil_praktik_{args.nim}.txt")
+basis_folder = Path(args.folder).parent if args.folder else Path(".")
+f_csv = Path(f"hasil_praktik_{args.nim}.csv")
+if not f_csv.exists():
+    f_csv = basis_folder / f"hasil_praktik_{args.nim}.csv"
+f_txt = Path(f"hasil_praktik_{args.nim}.txt")
+if not f_txt.exists():
+    f_txt = basis_folder / f"hasil_praktik_{args.nim}.txt"
 if f_csv.exists():
     ringkas = {r.get("eksperimen", ""): r for r in baca_csv(f_csv)}
 else:
@@ -145,8 +151,23 @@ for folder in eksperimen:
         mlflow.log_params({k: a[k] for k in ["model", "epochs", "imgsz", "batch", "seed", "pretrained",
                                              "optimizer", "lr0", "hsv_h", "hsv_v", "mosaic", "fliplr"] if k in a})
         r = ringkas.get(nama)
+        perubahan = r.get("perubahan", "-") if r else "-"
+        if not r and (folder / "ringkasan_e4.txt").exists():
+            t_e4 = (folder / "ringkasan_e4.txt").read_text(encoding="utf-8", errors="ignore")
+            m_per = re.search(r"\(([^)]+)\)", t_e4.splitlines()[0])
+            if m_per:
+                perubahan = m_per.group(1).strip()
+            r = {
+                "perubahan": perubahan,
+                "mAP50": (re.search(r"mAP50=([0-9.]+)", t_e4) or [None, None])[1],
+                "mAP50-95": (re.search(r"mAP50-95=([0-9.]+)", t_e4) or [None, None])[1],
+                "precision": (re.search(r"P=([0-9.]+)", t_e4) or [None, None])[1],
+                "recall": (re.search(r"R=([0-9.]+)", t_e4) or [None, None])[1],
+                "inferensi_ms": (re.search(r"inferensi_ms=([0-9.]+)", t_e4) or [None, None])[1],
+                "waktu_latih_menit": (re.search(r"waktu_latih=([0-9.]+)", t_e4) or [None, None])[1],
+            }
         mlflow.set_tags({"nim": args.nim, "dataset_sidik_jari": sidik, "git_commit": commit,
-                         "perubahan": r.get("perubahan", "-") if r else "-",
+                         "perubahan": perubahan,
                          "terpilih_di_pj1": str(nama == terpilih)})
 
         # Metrik akhir: dari ringkasan 06 bila ada, kalau tidak dari epoch terbaik di results.csv
