@@ -67,6 +67,8 @@ Kamera RGB -> Resize & Normalisasi (imgsz=416) -> YOLO26n (E1_pretrained/best.pt
 | **Test (10%)** | 58 | 29 | 46 | **75** |
 | **Total** | **568** | **299** | **407** | **706** |
 
+> **Catatan distribusi kelas & kotak:** Meskipun sumber awal berimbang (`400 car` dan `400 motorcycle`), jumlah akhir menjadi `299` kotak `car` (42,4%) dan `407` kotak `motorcycle` (57,6%) karena: (1) saat auto-labeling (`conf=0.25`), **349/400** gambar `motorcycle` lolos sedangkan pada `car` **219/400** lolos (sebagian foto *close-up*/sudut ekstrem atau terdeteksi sebagai kelas COCO lain seperti `truck`/`bus` dilewati); (2) terdapat **80 gambar** dengan lebih dari satu objek (termasuk 18 kotak `car` di latar foto `motorcycle` dan 1 kotak `motorcycle` di foto `car`); serta (3) pembagian 70/20/10 dilakukan acak di level gambar (`seed=42`) sehingga proporsi tiap split mengikuti proporsi total (~40–43% `car` vs ~57–60% `motorcycle`), yang tetap tergolong seimbang untuk deteksi objek.
+
 ### B. Dataset Praktik P3 & P4 (`P3_P4_coco/dataset_v1/`)
 - **Sumber**: Subset COCO `val2017` (`00_ambil_subset_coco.py`), 3 kelas (`car`, `motorcycle`, `stop sign`), 200 gambar berobjek + 20 gambar latar = **220 gambar**, dibagi 70/20/10 (`train=154`, `val=44`, `test=22`; total 736 kotak; sidik jari label **`89B76F02D647`**). Detail lengkap ada di [`P3_P4_coco/README.md`](P3_P4_coco/README.md).
 

@@ -21,6 +21,8 @@ Folder ini menyimpan seluruh bukti **Tahap 1–6 PJ1 (CLO-4)** menggunakan datas
 | **Test (10%)** | 58 | 29 | 46 | **75** |
 | **Total** | **568** | **299** | **407** | **706** |
 
+> **Catatan distribusi:** Dari 400 gambar asal per kelas, **349** gambar `motorcycle` dan **219** gambar `car` lolos auto-labeling (`conf=0.25`), dan **80 gambar** memuat lebih dari satu kendaraan (termasuk 18 kotak `car` di latar foto `motorcycle` dan 1 `motorcycle` di foto `car`). Pembagian acak 70/20/10 di level gambar (`seed=42`) menghasilkan proporsi 42,4% `car` vs 57,6% `motorcycle` yang tetap seimbang untuk tugas deteksi objek.
+
 ---
 
 ## 2. Hasil Eksperimen PJ1 (`YOLO26n`, 30 Epoch, Batch 16, GPU T4)
