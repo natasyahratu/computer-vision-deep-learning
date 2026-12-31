@@ -1,0 +1,6 @@
+# Cache unduhan COCO (ratusan MB) & hasil sementara
+coco_unduhan/
+*.zip
+*.cache
+hasil_balik/
+yolo*.pt
